@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Security - Keamanan Siber Modern</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    :root {
+        --neon-cyan: #00f3ff;
+        --neon-green: #0aff00;
+        --neon-purple: #bf00ff;
+        --dark-bg: #0a0a0f;
+        --card-bg: rgba(20, 20, 35, 0.7);
+        --modal-bg: rgba(10, 10, 15, 0.95);
+    }
+
+    body {
+        background: var(--dark-bg);
+        color: #e0e0e0;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        overflow-x: hidden;
+        line-height: 1.6;
+    }
+
+    /* Background Effects */
+    .bg-grid {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: 
+            linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+        background-size: 50px 50px;
+        z-index: -2;
+        animation: gridMove 20s linear infinite;
+    }
+
+    @keyframes gridMove {
+        0% { transform: translate(0, 0); }
+        100% { transform: translate(50px, 50px); }
+    }
+
+    .particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: var(--neon-cyan);
+        border-radius: 50%;
+        opacity: 0;
+        animation: float 15s infinite;
+        box-shadow: 0 0 10px var(--neon-cyan);
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+        10% { opacity: 0.6; }
+        90% { opacity: 0.6; }
+        100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+    }
+
+    /* Header */
+    header {
+        text-align: center;
+        padding: 40px 20px 30px;
+        background: linear-gradient(180deg, rgba(10,10,20,0.95) 0%, transparent 100%);
+        position: relative;
+        z-index: 10;
+    }
+
+    header h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        background: linear-gradient(45deg, var(--neon-cyan), var(--neon-green), var(--neon-purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: titlePulse 3s ease-in-out infinite;
+        letter-spacing: 6px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+    }
+
+    @keyframes titlePulse {
+        0%, 100% { filter: brightness(1) drop-shadow(0 0 20px rgba(0, 243, 255, 0.3)); }
+        50% { filter: brightness(1.2) drop-shadow(0 0 40px rgba(0, 243, 255, 0.6)); }
+    }
+
+    .subtitle {
+        color: #888;
+        font-size: 1.1rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+    }
+
+    nav {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        padding: 10px 22px;
+        border: 1px solid rgba(0, 243, 255, 0.3);
+        border-radius: 25px;
+        transition: all 0.3s ease;
+        background: rgba(0, 243, 255, 0.05);
+    }
+
+    nav a:hover {
+        color: var(--neon-cyan);
+        border-color: var(--neon-cyan);
+        box-shadow: 0 0 25px rgba(0, 243, 255, 0.4);
+        transform: translateY(-2px);
+        background: rgba(0, 243, 255, 0.1);
+    }
+
+    /* Main Content */
+    main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        position: relative;
+        z-index: 10;
+    }
+
+    .hero {
+        text-align: center;
+        margin-bottom: 40px;
+        padding: 35px;
+        background: var(--card-bg);
+        border-radius: 20px;
+        border: 1px solid rgba(0, 243, 255, 0.15);
+        backdrop-filter: blur(15px);
+    }
+
+    .hero h2 {
+        font-size: 2rem;
+        color: var(--neon-cyan);
+        margin-bottom: 15px;
+        text-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+        color: #b0b0b0;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    /* Cards Grid */
+    .cards-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+    }
+
+    .card {
+        background: var(--card-bg);
+        border: 1px solid rgba(0, 243, 255, 0.15);
+        padding: 30px;
+        border-radius: 20px;
+        backdrop-filter: blur(15px);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s ease;
+    }
+
+    .card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+        border-color: var(--neon-cyan);
+        box-shadow: 0 20px 40px rgba(0, 243, 255, 0.15);
+    }
+
+    .card-icon {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(10, 255, 0, 0.1));
+        border-radius: 15px;
+        border: 1px solid rgba(0, 243, 255, 0.2);
+        font-size: 1.8rem;
+        transition: all 0.3s;
+    }
+
+    .card:hover .card-icon {
+        transform: scale(1.1);
+        box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+    }
+
+    .card h3 {
+        font-size: 1.3rem;
+        color: var(--neon-cyan);
+        margin-bottom: 12px;
+        font-weight: 600;
+    }
+
+    .card-summary {
+        color: #999;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .btn-detail {
+        background: transparent;
+        color: var(--neon-cyan);
+        border: 1px solid var(--neon-cyan);
+        padding: 12px 28px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-detail::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.4), transparent);
+        transition: left 0.5s;
+    }
+
+    .btn-detail:hover::before {
+        left: 100%;
+    }
+
+    .btn-detail:hover {
+        background: var(--neon-cyan);
+        color: #000;
+        box-shadow: 0 0 30px rgba(0, 243, 255, 0.5);
+        transform: translateY(-2px);
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.active {
+        display: flex;
+        opacity: 1;
+    }
+
+    .modal-content {
+        background: var(--modal-bg);
+        border: 1px solid var(--neon-cyan);
+        border-radius: 20px;
+        width: 90%;
+        max-width: 700px;
+        max-height: 85vh;
+        overflow-y: auto;
+        position: relative;
+        transform: scale(0.8) translateY(50px);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 0 50px rgba(0, 243, 255, 0.3);
+    }
+
+    .modal-overlay.active .modal-content {
+        transform: scale(1) translateY(0);
+    }
+
+    .modal-header {
+        background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(10, 255, 0, 0.05));
+        padding: 30px;
+        border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+        position: relative;
+        text-align: center;
+    }
+
+    .modal-icon {
+        font-size: 3.5rem;
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    .modal-header h2 {
+        color: var(--neon-cyan);
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+
+    .modal-header p {
+        color: #888;
+        font-size: 1rem;
+    }
+
+    .btn-close {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 0, 0, 0.2);
+        border: 1px solid rgba(255, 0, 0, 0.5);
+        border-radius: 50%;
+        color: #ff4444;
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-close:hover {
+        background: rgba(255, 0, 0, 0.4);
+        transform: rotate(90deg);
+        box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+    }
+
+    .modal-body {
+        padding: 30px;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 25px;
+    }
+
+    .info-box {
+        background: rgba(0, 243, 255, 0.05);
+        border: 1px solid rgba(0, 243, 255, 0.2);
+        border-radius: 12px;
+        padding: 20px;
+        transition: all 0.3s;
+    }
+
+    .info-box:hover {
+        border-color: var(--neon-cyan);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 243, 255, 0.1);
+    }
+
+    .info-box h4 {
+        color: var(--neon-green);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .info-box p, .info-box ul {
+        color: #bbb;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .info-box ul {
+        list-style: none;
+        padding-left: 0;
+    }
+
+    .info-box li {
+        padding: 5px 0;
+        padding-left: 20px;
+        position: relative;
+    }
+
+    .info-box li::before {
+        content: '▸';
+        position: absolute;
+        left: 0;
+        color: var(--neon-cyan);
+    }
+
+    .feature-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .feature-tag {
+        background: rgba(0, 243, 255, 0.1);
+        border: 1px solid rgba(0, 243, 255, 0.3);
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        color: var(--neon-cyan);
+        transition: all 0.3s;
+    }
+
+    .feature-tag:hover {
+        background: var(--neon-cyan);
+        color: #000;
+    }
+
+    .modal-footer {
+        padding: 20px 30px;
+        border-top: 1px solid rgba(0, 243, 255, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .btn-action {
+        background: linear-gradient(45deg, var(--neon-cyan), var(--neon-green));
+        color: #000;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .btn-action:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(0, 243, 255, 0.4);
+    }
+
+    .btn-secondary {
+        background: transparent;
+        color: #888;
+        border: 1px solid #444;
+        padding: 12px 25px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+        border-color: var(--neon-cyan);
+        color: var(--neon-cyan);
+    }
+
+    /* Stats Section */
+    .stats {
+        display: flex;
+        justify-content: space-around;
+        margin: 40px 0;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 25px;
+        background: rgba(0, 243, 255, 0.05);
+        border-radius: 15px;
+        border: 1px solid rgba(0, 243, 255, 0.1);
+        min-width: 180px;
+        flex: 1;
+        max-width: 200px;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        background: linear-gradient(45deg, var(--neon-cyan), var(--neon-green));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .stat-label {
+        color: #888;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    /* Footer */
+    footer {
+        text-align: center;
+        padding: 30px 20px;
+        margin-top: 50px;
+        background: rgba(0, 0, 0, 0.4);
+        border-top: 1px solid rgba(0, 243, 255, 0.1);
+        color: #666;
+        font-size: 0.9rem;
+        position: relative;
+        z-index: 10;
+    }
+
+    /* Matrix Canvas */
+    #matrix {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: -3;
+        opacity: 0.12;
+    }
+
+    /* Scrollbar Styling */
+    .modal-content::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .modal-content::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 4px;
+    }
+
+    .modal-content::-webkit-scrollbar-thumb {
+        background: var(--neon-cyan);
+        border-radius: 4px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        header h1 {
+            font-size: 2.2rem;
+            letter-spacing: 3px;
+        }
+        
+        .cards-container {
+            grid-template-columns: 1fr;
+        }
+        
+        .modal-content {
+            width: 95%;
+            max-height: 90vh;
+        }
+        
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .modal-footer {
+            flex-direction: column;
+            width: 100%;
+        }
+        
+        .btn-action, .btn-secondary {
+            width: 100%;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+<div class="bg-grid"></div>
+<div class="particles" id="particles"></div>
+
+<header>
+    <h1>CYBER SECURITY</h1>
+    <div class="subtitle">Protecting Your Digital Future</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#threats">Threats</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <h2>Apa itu Keamanan Siber?</h2>
+        <p>Keamanan Siber adalah praktik melindungi sistem, jaringan, dan program dari serangan digital. Klik tombol detail pada setiap layanan untuk informasi lengkap.</p>
+    </section>
+
+    <div class="stats">
+        <div class="stat-item">
+            <span class="stat-number">95%</span>
+            <div class="stat-label">Serangan Dicegah</div>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">24/7</span>
+            <div class="stat-label">Monitoring</div>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">500+</span>
+            <div class="stat-label">Klien Terlindungi</div>
+        </div>
+    </div>
+
+    <section class="cards-container">
+        <!-- Network Security Card -->
+        <div class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>Network Security</h3>
+            <p class="card-summary">Melindungi jaringan internal dari akses tidak sah dengan sistem pertahanan canggih.</p>
+            <button class="btn-detail" onclick="openModal('network')">Lihat Detail</button>
+        </div>
+
+        <!-- Data Protection Card -->
+        <div class="card">
+            <div class="card-icon">🔒</div>
+            <h3>Data Protection</h3>
+            <p class="card-summary">Menjaga informasi sensitif tetap aman dari kebocoran atau pencurian data.</p>
+            <button class="btn-detail" onclick="openModal('data')">Lihat Detail</button>
+        </div>
+
+        <!-- Ethical Hacking Card -->
+        <div class="card">
+            <div class="card-icon">🔍</div>
+            <h3>Ethical Hacking</h3>
+            <p class="card-summary">Menguji sistem untuk menemukan kerentanan sebelum hacker jahat melakukannya.</p>
+            <button class="btn-detail" onclick="openModal('ethical')">Lihat Detail</button>
+        </div>
+    </section>
+</main>
+
+<!-- Modal Network Security -->
+<div class="modal-overlay" id="modal-network">
+    <div class="modal-content">
+        <div class="modal-header">
+            <button class="btn-close" onclick="closeModal('network')">×</button>
+            <span class="modal-icon">🛡️</span>
+            <h2>Network Security</h2>
+            <p>Perlindungan Jaringan Komprehensif</p>
+        </div>
+        <div class="modal-body">
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>🔥 Firewall Management</h4>
+                    <p>Konfigurasi dan monitoring firewall enterprise-grade untuk memblokir akses tidak sah dan serangan DDoS.</p>
+                </div>
+                <div class="info-box">
+                    <h4>📡 Intrusion Detection</h4>
+                    <p>Sistem deteksi intrusi real-time dengan AI-powered threat analysis dan alert otomatis.</p>
+                </div>
+                <div class="info-box">
+                    <h4>🔐 VPN Solutions</h4>
+                    <p>Virtual Private Network terenkripsi untuk koneksi remote yang aman dan private.</p>
+                </div>
+                <div class="info-box">
+                    <h4>⚡ Network Monitoring</h4>
+                    <p>Monitoring jaringan 24/7 dengan dashboard real-time dan laporan analitik detail.</p>
+                </div>
+            </div>
+            <div class="info-box" style="margin-bottom: 20px;">
+                <h4>✨ Fitur Unggulan</h4>
+                <div class="feature-list">
+                    <span class="feature-tag">Next-Gen Firewall</span>
+                    <span class="feature-tag">DDoS Protection</span>
+                    <span class="feature-tag">Traffic Analysis</span>
+                    <span class="feature-tag">Zero Trust Architecture</span>
+                    <span class="feature-tag">Segmentation</span>
+                    <span class="feature-tag">Load Balancing</span>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeModal('network')">Tutup</button>
+            <button class="btn-action" onclick="alert('Menuju halaman konsultasi...')">Konsultasi Gratis</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Data Protection -->
+<div class="modal-overlay" id="modal-data">
+    <div class="modal-content">
+        <div class="modal-header">
+            <button class="btn-close" onclick="closeModal('data')">×</button>
+            <span class="modal-icon">🔒</span>
+            <h2>Data Protection</h2>
+            <p>Keamanan Data End-to-End</p>
+        </div>
+        <div class="modal-body">
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>🔑 Encryption</h4>
+                    <p>Enkripsi data AES-256 untuk data at rest dan TLS 1.3 untuk data in transit.</p>
+                </div>
+                <div class="info-box">
+                    <h4>💾 Backup Solutions</h4>
+                    <p>Backup otomatis dengan redundansi multi-lokasi dan recovery cepat.</p>
+                </div>
+                <div class="info-box">
+                    <h4>👥 Access Control</h4>
+                    <p>Manajemen akses berbasis peran (RBAC) dengan autentikasi multi-faktor.</p>
+                </div>
+                <div class="info-box">
+                    <h4>📋 Compliance</h4>
+                    <p>Kepatuhan standar ISO 27001, GDPR, dan regulasi data Indonesia.</p>
+                </div>
+            </div>
+            <div class="info-box" style="margin-bottom: 20px;">
+                <h4>✨ Fitur Unggulan</h4>
+                <div class="feature-list">
+                    <span class="feature-tag">Data Loss Prevention</span>
+                    <span class="feature-tag">Tokenization</span>
+                    <span class="feature-tag">Key Management</span>
+                    <span class="feature-tag">Database Security</span>
+                    <span class="feature-tag">File Integrity</span>
+                    <span class="feature-tag">Cloud Security</span>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeModal('data')">Tutup</button>
+            <button class="btn-action" onclick="alert('Menuju halaman konsultasi...')">Konsultasi Gratis</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Ethical Hacking -->
+<div class="modal-overlay" id="modal-ethical">
+    <div class="modal-content">
+        <div class="modal-header">
+            <button class="btn-close" onclick="closeModal('ethical')">×</button>
+            <span class="modal-icon">🔍</span>
+            <h2>Ethical Hacking</h2>
+            <p>Penetration Testing & Vulnerability Assessment</p>
+        </div>
+        <div class="modal-body">
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>🎯 Penetration Testing</h4>
+                    <p>Simulasi serangan real-world untuk mengidentifikasi celah keamanan sebelum dieksploitasi.</p>
+                </div>
+                <div class="info-box">
+                    <h4>🔧 Vulnerability Scan</h4>
+                    <p>Scanning otomatis dengan database CVE terbaru dan prioritas risk-based.</p>
+                </div>
+                <div class="info-box">
+                    <h4>📱 Mobile Security</h4>
+                    <p>Pengujian keamanan aplikasi iOS dan Android termasuk reverse engineering.</p>
+                </div>
+                <div class="info-box">
+                    <h4>🌐 Web App Testing</h4>
+                    <p>Pengujian OWASP Top 10, SQL injection, XSS, dan security misconfiguration.</p>
+                </div>
+            </div>
+            <div class="info-box" style="margin-bottom: 20px;">
+                <h4>✨ Metodologi Pengujian</h4>
+                <div class="feature-list">
+                    <span class="feature-tag">Black Box</span>
+                    <span class="feature-tag">White Box</span>
+                    <span class="feature-tag">Gray Box</span>
+                    <span class="feature-tag">Social Engineering</span>
+                    <span class="feature-tag">Wireless Testing</span>
+                    <span class="feature-tag">Red Team</span>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeModal('ethical')">Tutup</button>
+            <button class="btn-action" onclick="alert('Menuju halaman konsultasi...')">Konsultasi Gratis</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Cyber Security | Tetap Aman di Dunia Maya</p>
+    <p>Keamanan Anda adalah Prioritas Kami</p>
+</footer>
+
+<script>
+    // Matrix Animation
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+        canvas.height = window.innerHeight;
+        canvas.width = window.innerWidth;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const letters = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン";
+    const fontSize = 14;
+    let columns = canvas.width / fontSize;
+    const drops = [];
+
+    for (let i = 0; i < columns; i++) {
+        drops[i] = Math.random() * -100;
+    }
+
+    function draw() {
+        ctx.fillStyle = "rgba(10, 10, 15, 0.05)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < drops.length; i++) {
+            const text = letters[Math.floor(Math.random() * letters.length)];
+            const gradient = ctx.createLinearGradient(0, drops[i] * fontSize, 0, drops[i] * fontSize + 20);
+            gradient.addColorStop(0, "#00f3ff");
+            gradient.addColorStop(1, "#0aff00");
+            
+            ctx.fillStyle = Math.random() > 0.98 ? "#fff" : gradient;
+            ctx.font = fontSize + "px monospace";
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                drops[i] = 0;
+            }
+            drops[i]++;
+        }
+    }
+    setInterval(draw, 35);
+
+    // Generate Particles
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 50; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 15 + 's';
+        particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+        particlesContainer.appendChild(particle);
+    }
+
+    // Modal Functions
+    function openModal(type) {
+        const modal = document.getElementById('modal-' + type);
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(type) {
+        const modal = document.getElementById('modal-' + type);
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+
+    // Close modal when clicking outside
+    document.querySelectorAll('.modal-overlay').forEach(modal => {
+        modal.addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+    });
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+                modal.classList.remove('active');
+            });
+            document.body.style.overflow = 'auto';
+        }
+    });
+</script>
+
+</body>
+</html>
